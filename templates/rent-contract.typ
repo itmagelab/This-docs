@@ -128,17 +128,23 @@
   [5.5. Приложения к Договору: #val(terms.at("appendices", default: "")).]
 
   v(0.3em)
-  section("6. Адреса, реквизиты и подписи Сторон")
-  v(0.2em)
-  for (i, l) in landlords.enumerate() {
-    person(if landlords.len() > 1 { "Арендодатель " + str(i + 1) } else { "Арендодатель" }, l)
-    v(0.25em)
-  }
-  v(0.1em)
-  for (i, t) in tenants.enumerate() {
-    person(if tenants.len() > 1 { "Арендатор " + str(i + 1) } else { "Арендатор" }, t)
-    v(0.25em)
-  }
-  v(0.15em)
-  align(left, text(size: 8pt)[Перед подписанием проверьте сведения ЕГРН о правах и обременениях, полномочия сторон и необходимость государственной регистрации Договора.])
+  let landlordCards = landlords.enumerate().map(((i, l)) => person(
+    if landlords.len() > 1 { "Арендодатель " + str(i + 1) } else { "Арендодатель" }, l
+  ))
+  let tenantCards = tenants.enumerate().map(((i, t)) => person(
+    if tenants.len() > 1 { "Арендатор " + str(i + 1) } else { "Арендатор" }, t
+  ))
+  block(sticky: true)[
+    #section("6. Адреса, реквизиты и подписи Сторон")
+    #v(0.2em)
+    #grid(
+      columns: (1fr, 1fr),
+      column-gutter: 1em,
+      row-gutter: 0.3em,
+      ..landlordCards,
+      ..tenantCards,
+    )
+    #v(0.15em)
+    #align(left, text(size: 8pt)[Перед подписанием проверьте сведения ЕГРН о правах и обременениях, полномочия сторон и необходимость государственной регистрации Договора.])
+  ]
 }
